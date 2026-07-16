@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.odyssey.dto.TicketProcessingResponse;
 import com.odyssey.dto.TicketRequestDto;
+import com.odyssey.model.Ticket;
 import com.odyssey.service.TicketServiceImpl;
 
 @RestController
@@ -33,6 +35,11 @@ public class TicketController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(response);
+    }
+    
+    @GetMapping("/viewAllTickets")
+    public List<Ticket> viewAllTickets(){
+    	return ticketServiceImpl.viewAllTickets();
     }
 
 }
